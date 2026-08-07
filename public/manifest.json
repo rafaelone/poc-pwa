@@ -6,6 +6,11 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen",
+    "minimal-ui"
+  ],
   "background_color": "#ffffff",
   "theme_color": "#0070f3",
   "orientation": "portrait",
@@ -25,5 +30,8 @@
   ],
   "categories": [
     "productivity"
-  ]
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false,
+  "related_applications": []
 }
