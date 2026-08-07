@@ -1,8 +1,10 @@
 {
   "name": "PWA Apple POC",
   "short_name": "PWA POC",
+  "id": "/",
   "description": "Proof of concept de PWA para Apple Store",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0070f3",
@@ -23,13 +25,5 @@
   ],
   "categories": [
     "productivity"
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshot.png",
-      "sizes": "1170x2532",
-      "type": "image/png",
-      "label": "Tela principal"
-    }
   ]
 }
