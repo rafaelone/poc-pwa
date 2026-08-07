@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * Gera ícones PNG para PWA
+ * Gera ícones PNG para TaskFlow
  */
 function generateIcon(size, filename) {
   const canvas = createCanvas(size, size);
@@ -35,16 +35,36 @@ function generateIcon(size, filename) {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
 
-  // Texto "PWA"
-  ctx.fillStyle = 'white';
-  ctx.font = `bold ${size * 0.35}px Arial, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('PWA', size / 2, size * 0.42);
+  // Ícone de checklist (✓)
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = size * 0.08;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
 
-  // Texto "POC"
-  ctx.font = `${size * 0.12}px Arial, sans-serif`;
-  ctx.fillText('POC', size / 2, size * 0.65);
+  // Desenha um checkbox com check
+  const centerX = size / 2;
+  const centerY = size * 0.45;
+  const checkSize = size * 0.25;
+
+  ctx.beginPath();
+  ctx.moveTo(centerX - checkSize, centerY);
+  ctx.lineTo(centerX - checkSize * 0.3, centerY + checkSize * 0.7);
+  ctx.lineTo(centerX + checkSize, centerY - checkSize * 0.5);
+  ctx.stroke();
+
+  // Texto "TaskFlow" ou apenas "TF"
+  ctx.fillStyle = 'white';
+  if (size >= 512) {
+    ctx.font = `600 ${size * 0.12}px Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TaskFlow', size / 2, size * 0.75);
+  } else {
+    ctx.font = `bold ${size * 0.15}px Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('TF', size / 2, size * 0.72);
+  }
 
   // Adicionar um "shine" sutil (efeito iOS)
   const shineGradient = ctx.createLinearGradient(0, 0, 0, size / 2);
@@ -61,7 +81,7 @@ function generateIcon(size, filename) {
 }
 
 // Gerar todos os tamanhos necessários
-console.log('🎨 Gerando ícones PWA...\n');
+console.log('🎨 Gerando ícones TaskFlow...\n');
 
 generateIcon(192, 'icon-192x192.png');
 generateIcon(512, 'icon-512x512.png');
@@ -71,9 +91,9 @@ generateIcon(32, 'favicon-32x32.png'); // Favicon
 
 console.log('\n🎉 Todos os ícones foram gerados com sucesso!');
 console.log('\n📁 Localizados em: public/');
-console.log('\n📱 Ícones criados:');
-console.log('   - icon-192x192.png (PWA)');
-console.log('   - icon-512x512.png (PWA)');
+console.log('\n📱 Ícones criados para TaskFlow:');
+console.log('   - icon-192x192.png');
+console.log('   - icon-512x512.png');
 console.log('   - icon-1024x1024.png (App Store)');
 console.log('   - apple-touch-icon.png (iOS)');
 console.log('   - favicon-32x32.png (Browser)');

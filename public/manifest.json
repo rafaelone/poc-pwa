@@ -1,8 +1,8 @@
 {
-  "name": "PWA Apple POC",
-  "short_name": "PWA POC",
+  "name": "TaskFlow - Gerenciador de Tarefas",
+  "short_name": "TaskFlow",
   "id": "/",
-  "description": "Proof of concept de PWA para Apple Store",
+  "description": "Organize suas tarefas e projetos de forma simples e eficiente",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "/",

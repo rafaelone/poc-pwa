@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'PWA Apple POC',
-  description: 'Proof of concept de PWA para Apple Store',
+  title: 'TaskFlow - Gerenciador de Tarefas',
+  description: 'Organize suas tarefas e projetos de forma simples e eficiente',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'PWA POC',
+    title: 'TaskFlow',
   },
   icons: {
     icon: [
