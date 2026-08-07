@@ -9,6 +9,7 @@
   "scope": "/",
   "display": "standalone",
   "display_override": [
+    "window-controls-overlay",
     "standalone",
     "fullscreen",
     "minimal-ui"
@@ -16,6 +17,9 @@
   "background_color": "#ffffff",
   "theme_color": "#0070f3",
   "orientation": "portrait",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "icons": [
     {
       "src": "/icon-192x192.png",
@@ -34,6 +38,9 @@
     "productivity"
   ],
   "screenshots": [],
+  "shortcuts": [],
+  "widgets": [],
+  "file_handlers": [],
   "prefer_related_applications": false,
   "related_applications": []
 }
