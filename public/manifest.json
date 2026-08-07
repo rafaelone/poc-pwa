@@ -3,6 +3,8 @@
   "short_name": "PWA POC",
   "id": "/",
   "description": "Proof of concept de PWA para Apple Store",
+  "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
