@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ============================================ -->
+	<!-- INFORMAÇÕES BÁSICAS DO APP -->
+	<!-- ============================================ -->
+	
+	<!-- Nome do app que aparece na tela inicial -->
+	<key>CFBundleDisplayName</key>
+	<string>TaskFlow</string>
+	
+	<!-- Nome do executável -->
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	
+	<!-- Bundle ID único (mude para o seu) -->
+	<key>CFBundleIdentifier</key>
+	<string>com.taskflow.app</string>
+	
+	<!-- Versão do app (aparece na App Store) -->
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	
+	<!-- Build number (incrementar a cada build) -->
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES DE PRIVACIDADE -->
+	<!-- ============================================ -->
+	
+	<!-- Descrição de por que precisa de câmera (se usar no futuro) -->
+	<!-- <key>NSCameraUsageDescription</key>
+	<string>O TaskFlow precisa acessar a câmera para anexar fotos às tarefas</string> -->
+	
+	<!-- Descrição de por que precisa de fotos (se usar no futuro) -->
+	<!-- <key>NSPhotoLibraryUsageDescription</key>
+	<string>O TaskFlow precisa acessar suas fotos para anexá-las às tarefas</string> -->
+	
+	<!-- Descrição de por que precisa de notificações (se usar no futuro) -->
+	<!-- <key>NSUserNotificationsUsageDescription</key>
+	<string>O TaskFlow usa notificações para lembrá-lo de tarefas importantes</string> -->
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES DE REDE E SEGURANÇA -->
+	<!-- ============================================ -->
+	
+	<!-- Permite conexões HTTP para desenvolvimento local -->
+	<!-- REMOVER EM PRODUÇÃO! -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<!-- Permite localhost (apenas para desenvolvimento) -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		
+		<!-- Para produção, use apenas HTTPS -->
+		<!-- Descomente se precisar permitir um domínio específico -->
+		<!-- <key>NSExceptionDomains</key>
+		<dict>
+			<key>seu-dominio.com</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+		</dict> -->
+	</dict>
+	
+	<!-- ============================================ -->
+	<!-- ORIENTAÇÕES SUPORTADAS -->
+	<!-- ============================================ -->
+	
+	<!-- iPhone: Portrait e Landscape -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	
+	<!-- iPad: Todas as orientações -->
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES DE INTERFACE -->
+	<!-- ============================================ -->
+	
+	<!-- Esconde a status bar -->
+	<key>UIStatusBarHidden</key>
+	<false/>
+	
+	<!-- Estilo da status bar (dark/light) -->
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleDefault</string>
+	
+	<!-- Permite que o app controle a status bar -->
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES DO DEVICE -->
+	<!-- ============================================ -->
+	
+	<!-- Requer apenas iPhone (não iPad-only) -->
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	
+	<!-- Versão mínima do iOS -->
+	<key>MinimumOSVersion</key>
+	<string>14.0</string>
+	
+	<!-- Dispositivos suportados: iPhone, iPad -->
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer> <!-- iPhone -->
+		<integer>2</integer> <!-- iPad -->
+	</array>
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES DE LANÇAMENTO -->
+	<!-- ============================================ -->
+	
+	<!-- Launch Storyboard (criado automaticamente) -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	
+	<!-- Main Storyboard (para apps nativos, não PWA) -->
+	<!-- <key>UIMainStoryboardFile</key>
+	<string>Main</string> -->
+	
+	<!-- ============================================ -->
+	<!-- PERMISSÕES E CAPABILITIES -->
+	<!-- ============================================ -->
+	
+	<!-- Permite rodar em background (se precisar no futuro) -->
+	<!-- <key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+		<string>fetch</string>
+	</array> -->
+	
+	<!-- ============================================ -->
+	<!-- INFORMAÇÕES ADICIONAIS PARA APP STORE -->
+	<!-- ============================================ -->
+	
+	<!-- Categoria do app -->
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	
+	<!-- Copyright -->
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 TaskFlow. Todos os direitos reservados.</string>
+	
+	<!-- ============================================ -->
+	<!-- CONFIGURAÇÕES ESPECÍFICAS PARA PWA -->
+	<!-- ============================================ -->
+	
+	<!-- Permite que o WKWebView use cache -->
+	<key>WKAppBoundDomains</key>
+	<array>
+		<!-- Adicione seus domínios aqui -->
+		<!-- <string>taskflow.vercel.app</string> -->
+		<!-- <string>seu-dominio.com</string> -->
+	</array>
+	
+	<!-- ============================================ -->
+	<!-- ACESSIBILIDADE -->
+	<!-- ============================================ -->
+	
+	<!-- Suporta Dynamic Type (texto ajustável) -->
+	<key>UIAppFonts</key>
+	<array>
+		<!-- Fontes customizadas, se houver -->
+	</array>
+	
+</dict>
+</plist>
