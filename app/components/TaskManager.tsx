@@ -32,6 +32,80 @@ const priorityColors = {
   alta: 'bg-red-500 text-white',
 };
 
+// Função para gerar tarefas de exemplo
+function getExampleTasks(): Task[] {
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const nextWeek = new Date(today);
+  nextWeek.setDate(nextWeek.getDate() + 7);
+
+  return [
+    {
+      id: '1',
+      title: '📱 Bem-vindo ao TaskFlow!',
+      description:
+        'Este é um gerenciador de tarefas completo e funcional. Você pode adicionar, editar, remover e marcar tarefas como concluídas. Experimente agora!',
+      category: 'pessoal',
+      completed: false,
+      priority: 'alta',
+      createdAt: new Date().toISOString(),
+      dueDate: tomorrow.toISOString().split('T')[0],
+    },
+    {
+      id: '2',
+      title: '✅ Marque esta tarefa como concluída',
+      description:
+        'Clique no checkbox ao lado para marcar como concluída. Veja como funciona!',
+      category: 'pessoal',
+      completed: false,
+      priority: 'média',
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: '3',
+      title: '📊 Veja suas estatísticas',
+      description:
+        'Clique no menu "Estatísticas" para ver métricas detalhadas do seu progresso.',
+      category: 'estudos',
+      completed: false,
+      priority: 'média',
+      createdAt: new Date().toISOString(),
+      dueDate: nextWeek.toISOString().split('T')[0],
+    },
+    {
+      id: '4',
+      title: '💼 Exemplo de tarefa de trabalho',
+      description:
+        'Organize suas tarefas por categoria: Trabalho, Pessoal, Estudos ou Outros.',
+      category: 'trabalho',
+      completed: false,
+      priority: 'alta',
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: '5',
+      title: '🎯 Tarefa já concluída',
+      description:
+        'Este é um exemplo de tarefa concluída. Use os filtros para visualizar apenas tarefas ativas ou concluídas.',
+      category: 'pessoal',
+      completed: true,
+      priority: 'baixa',
+      createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+      id: '6',
+      title: '🗑️ Você pode excluir tarefas',
+      description:
+        'Clique no botão de lixeira para remover qualquer tarefa que não precisar mais.',
+      category: 'outros',
+      completed: false,
+      priority: 'baixa',
+      createdAt: new Date().toISOString(),
+    },
+  ];
+}
+
 export default function TaskManager() {
   // Estado para controlar se já carregou do localStorage (evita hydration mismatch)
   const [isClient, setIsClient] = useState(false);
@@ -59,21 +133,25 @@ export default function TaskManager() {
 
     const savedTasks = localStorage.getItem('taskflow-tasks');
     if (savedTasks) {
-      setTasks(JSON.parse(savedTasks));
+      try {
+        const parsed = JSON.parse(savedTasks);
+        // Se não tem nenhuma tarefa, adicionar exemplos
+        if (!parsed || parsed.length === 0) {
+          const exampleTasks = getExampleTasks();
+          setTasks(exampleTasks);
+          localStorage.setItem('taskflow-tasks', JSON.stringify(exampleTasks));
+        } else {
+          setTasks(parsed);
+        }
+      } catch (error) {
+        console.error('Erro ao carregar tarefas:', error);
+        const exampleTasks = getExampleTasks();
+        setTasks(exampleTasks);
+        localStorage.setItem('taskflow-tasks', JSON.stringify(exampleTasks));
+      }
     } else {
       // Adicionar tarefas de exemplo na primeira vez
-      const exampleTasks: Task[] = [
-        {
-          id: '1',
-          title: 'Bem-vindo ao TaskFlow!',
-          description:
-            'Este é um exemplo de tarefa. Você pode editá-la ou excluí-la.',
-          category: 'pessoal',
-          completed: false,
-          priority: 'alta',
-          createdAt: new Date().toISOString(),
-        },
-      ];
+      const exampleTasks = getExampleTasks();
       setTasks(exampleTasks);
       localStorage.setItem('taskflow-tasks', JSON.stringify(exampleTasks));
     }
